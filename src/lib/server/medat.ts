@@ -1,8 +1,10 @@
-// Fortschritt der MedAT-Stapel: die offenen Karten der laufenden Runde, in der Tabelle `settings`.
-import { eq } from 'drizzle-orm';
+// MedAT: Fortschritt der Stapel (offene Karten der Runde, in `settings`) und erledigte Übungen des Übungsplans.
+import { and, eq, gte, lte } from 'drizzle-orm';
 import * as t from './db/schema';
 import type { Db } from './db/types';
 import { antworten, bereinigen, neueRunde, type Stapel } from '#lib/medat/karten.js';
+import { logKey } from '#lib/medat/uebungen.js';
+import { addDays, startOfWeek } from '#lib/format.js';
 
 const key = (deckId: string, stapel: Stapel) => `medat:${deckId}:${stapel.id}`;
 const ids = (stapel: Stapel) => stapel.karten.map((k) => k.id);
@@ -33,4 +35,21 @@ export async function beantworten(db: Db, deckId: string, stapel: Stapel, karten
 
 export async function neuMischen(db: Db, deckId: string, stapel: Stapel) {
 	await speichern(db, key(deckId, stapel), neueRunde(ids(stapel)));
+}
+
+// ─── Übungsplan ───────────────────────────────────────────────────────────
+
+/** Erledigte Übungen der Woche, in der `heute` liegt, als Menge von `logKey(id, datum)` */
+export async function uebungenWoche(db: Db, heute: string): Promise<Set<string>> {
+	const montag = startOfWeek(heute);
+	const rows = await db
+		.select()
+		.from(t.medatUebungLogs)
+		.where(and(gte(t.medatUebungLogs.date, montag), lte(t.medatUebungLogs.date, addDays(montag, 6))));
+	return new Set(rows.map((r) => logKey(r.uebung, r.date)));
+}
+
+export async function uebungUmschalten(db: Db, uebung: string, datum: string, erledigt: boolean) {
+	if (erledigt) await db.insert(t.medatUebungLogs).values({ uebung, date: datum }).onConflictDoNothing();
+	else await db.delete(t.medatUebungLogs).where(and(eq(t.medatUebungLogs.uebung, uebung), eq(t.medatUebungLogs.date, datum)));
 }

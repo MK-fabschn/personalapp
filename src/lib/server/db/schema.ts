@@ -175,3 +175,14 @@ export const journalEntries = pgTable('journal_entries', {
 	text: text('text').notNull().default(''),
 	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow()
 });
+
+// ─── MedAT ────────────────────────────────────────────────────────────────
+// Erledigte Übungen des Übungsplans (ID aus src/lib/medat/uebungen.ts), eine Zeile pro Übung und Tag.
+export const medatUebungLogs = pgTable(
+	'medat_uebung_logs',
+	{
+		uebung: text('uebung').notNull(),
+		date: date('date').notNull()
+	},
+	(t) => [primaryKey({ columns: [t.uebung, t.date] })]
+);

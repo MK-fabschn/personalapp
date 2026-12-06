@@ -75,3 +75,11 @@ _Avoid_: Notiz, Frage
 **Runde**:
 Ein Durchgang durch alle Karten eines Stapels: richtig beantwortete Karten sind erledigt, falsche kommen wieder; ist keine Karte mehr offen, beginnt eine neue, gemischte Runde.
 _Avoid_: Session, Wiederholung
+
+**Übung**:
+Ein Untertest, der für sich trainiert wird (z. B. Wortflüssigkeit, Drähte biegen), entweder abwechselnd täglich oder mit einer Mindestzahl pro Woche (Mo–So).
+_Avoid_: Aufgabe, Training (das ist der Reiter für Sport)
+
+**Übungsplan**:
+Die Übersicht im MedAT-Reiter, welche Übungen heute fällig sind und wie viele diese Woche schon erledigt sind.
+_Avoid_: Lernplan, Stundenplan
