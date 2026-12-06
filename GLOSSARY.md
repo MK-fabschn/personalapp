@@ -1,6 +1,6 @@
 # Fabse
 
-Persönliches Dashboard für To-Dos, Kalender, Training, Finanzen und Journal einer einzelnen Person.
+Persönliches Dashboard für To-Dos, Kalender, Training, Finanzen, Journal und MedAT-Karteikarten einer einzelnen Person.
 
 ## Kalender
 
@@ -57,3 +57,21 @@ _Avoid_: Tag, Label, Liste
 **Umbuchung**:
 Eine Geldbewegung zwischen zwei eigenen Konten, die aus zwei verknüpften Buchungen besteht.
 _Avoid_: Transfer, Überweisung
+
+## MedAT
+
+**Deck**:
+Eine Sammlung von Stapeln zu einem Untertest des MedAT (z. B. „Gedächtnis & Merkfähigkeit“).
+_Avoid_: Kurs, Ordner
+
+**Stapel**:
+Eine Menge Karteikarten, die gemeinsam gelernt werden (z. B. „Major-Liste“, „Geburtstage“).
+_Avoid_: Deck (für einen einzelnen Stapel), Set
+
+**Karte**:
+Vorderseite mit Frage, Rückseite mit Antwort, optional ein Zusatz (z. B. Kategorie oder genaues Datum).
+_Avoid_: Notiz, Frage
+
+**Runde**:
+Ein Durchgang durch alle Karten eines Stapels: richtig beantwortete Karten sind erledigt, falsche kommen wieder; ist keine Karte mehr offen, beginnt eine neue, gemischte Runde.
+_Avoid_: Session, Wiederholung

@@ -11,7 +11,8 @@
 		{ href: '/kalender', label: 'Kalender', icon: 'calendar' },
 		{ href: '/training', label: 'Training', icon: 'training' },
 		{ href: '/finanzen', label: 'Finanzen', icon: 'finance' },
-		{ href: '/journal', label: 'Journal', icon: 'journal' }
+		{ href: '/journal', label: 'Journal', icon: 'journal' },
+		{ href: '/medat', label: 'MedAT', icon: 'cards' }
 	] as const;
 
 	const active = (href: string) =>
@@ -47,7 +48,7 @@
 
 	<!-- Tab-Leiste am Handy -->
 	<nav
-		class="border-border bg-surface/90 fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+		class="border-border bg-surface/90 fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
 	>
 		{#each nav as item (item.href)}
 			<a
