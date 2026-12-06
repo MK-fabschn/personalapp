@@ -1,5 +1,5 @@
 import { eq, like } from 'drizzle-orm';
-import { expect, test } from 'vitest';
+import { afterAll, beforeAll, expect, test, vi } from 'vitest';
 import * as t from '../src/lib/server/db/schema';
 import { addFreeDay, deleteEvent, eventsBetween, listFreeDays, skipEventOccurrence, updateEvent } from '../src/lib/server/calendar';
 import { syncAll } from '../src/lib/server/icloud/sync';
@@ -9,6 +9,13 @@ import { testDb } from './db';
 import { FakeCalDav } from './fake-caldav';
 
 // Sa 14.11.2026 → erste Schulwoche ab Mo 16.11.
+// ensureSchool startet die Serien bei „heute“: Datum einfrieren, sonst hängen die Tests vom Lauftag ab.
+beforeAll(() => {
+	vi.useFakeTimers({ toFake: ['Date'] });
+	vi.setSystemTime(new Date('2026-11-14T12:00:00Z'));
+});
+afterAll(() => vi.useRealTimers());
+
 const settings = () => defaultSchoolSettings('2026-11-14');
 const day = async (db: Parameters<typeof eventsBetween>[0], iso: string) =>
 	(await eventsBetween(db, iso, localDate(new Date(Date.parse(iso + 'T12:00:00Z') + 86400000)))).map((e) => `${fmtTime(e.start)}–${fmtTime(e.end)} ${e.title}`);
