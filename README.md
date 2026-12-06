@@ -56,6 +56,8 @@ Trainingsseite 14 Tage vor Ablauf des Schlüssels erinnert.
 | `src/routes/(app)/` | Seiten: Übersicht, `todos`, `kalender`, `training`, `finanzen`, `journal`, `medat` |
 | `src/lib/medat/karten.ts` | MedAT-Karteikarten (Decks, Stapel, Karten) und Logik der Runde; Fortschritt in `src/lib/server/medat.ts` |
 | `src/lib/medat/uebungen.ts` | MedAT-Übungsplan (KFF/MF): welche Übung heute dran ist, Wochenquoten; erledigte Übungen in `medat_uebung_logs` |
+| `src/lib/server/medat-termine.ts` | MedAT-Übungen als Termine im Kalender „MedAT“ (nächste 14 Tage, stündlich nachgezogen) |
+| `src/lib/todo-plan.ts` | Automatischer Tag für To-Dos (max. 3 pro Tag, nach Priorität); `src/lib/server/todo-plan.ts` speichert und zieht die Termine nach |
 | `src/lib/server/calendar.ts` | Kalender, Termine, Serien auflösen, schulfreie Tage |
 | `src/lib/server/ics.ts` | iCalendar lesen/schreiben |
 | `src/lib/server/icloud/` | Sync mit iCloud: `caldav.ts` (Protokoll), `sync.ts` (Abgleich), `index.ts` (Takt und Zustand) |

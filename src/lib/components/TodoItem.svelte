@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import Icon from './Icon.svelte';
-	import { PRIORITIES, fmtDateShort, today } from '#lib/format.js';
+	import { PRIORITIES, addDays, fmtDateShort, fmtWeekday, today } from '#lib/format.js';
 
 	type Todo = {
 		id: number;
@@ -45,6 +45,7 @@
 	const prio = $derived(PRIORITIES.find((p) => p.value === todo.priority));
 	const overdue = $derived(!todo.done && todo.dueDate !== null && todo.dueDate < today());
 	const isToday = $derived(todo.dueDate === today());
+	const isTomorrow = $derived(todo.dueDate === addDays(today(), 1));
 </script>
 
 {#if editing}
@@ -54,8 +55,7 @@
 			<input class="input" name="title" value={todo.title} aria-label="Titel" required />
 			<textarea class="input" name="notes" rows="2" placeholder="Notiz (optional)" aria-label="Notiz" value={todo.notes ?? ''}></textarea>
 			<div class="grid grid-cols-2 gap-2">
-				<label class="space-y-1 text-sm"><span class="text-muted">Fällig</span><input class="input" type="date" name="dueDate" value={todo.dueDate ?? ''} /></label>
-				<label class="space-y-1 text-sm">
+				<label class="col-span-2 space-y-1 text-sm">
 					<span class="text-muted">Priorität</span>
 					<select class="input" name="priority" value={todo.priority}>
 						{#each PRIORITIES as p (p.value)}<option value={p.value}>{p.label}</option>{/each}
@@ -96,7 +96,7 @@
 			<div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
 				{#if todo.dueDate}
 					<span class="chip {overdue ? 'text-neg' : isToday ? 'text-accent' : ''}">
-						{isToday ? 'Heute' : fmtDateShort(todo.dueDate)}
+						{isToday ? 'Heute' : isTomorrow ? 'Morgen' : `${fmtWeekday(todo.dueDate)} ${fmtDateShort(todo.dueDate)}`}
 					</span>
 				{/if}
 				{#if prio && todo.priority !== 2}<span class="chip {prio.cls}">{prio.label}</span>{/if}

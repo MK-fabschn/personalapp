@@ -114,6 +114,8 @@
 		if (e.readOnly) return;
 		// Schul-Block und Schulweg kommen aus den Einstellungen
 		if (e.managedKey?.startsWith('schule:')) return void goto('/kalender/einstellungen#schule');
+		// MedAT-Übungen kommen aus dem Übungsplan
+		if (e.managedKey?.startsWith('medat:')) return void goto('/medat');
 		editing = e;
 		// Bei einer Serie gelten Datum und Uhrzeit für den ersten Termin der Serie
 		formDate = localDate(e.seriesStart);

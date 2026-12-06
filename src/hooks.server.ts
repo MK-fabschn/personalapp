@@ -3,7 +3,9 @@ import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
 import { db } from '#lib/server/db/index.js';
 import { startGarminScheduler } from '#lib/server/garmin/index.js';
-import { startSyncScheduler } from '#lib/server/icloud/index.js';
+import { requestSync, startSyncScheduler } from '#lib/server/icloud/index.js';
+import { startMedatScheduler } from '#lib/server/medat-termine.js';
+import { planeAlle } from '#lib/server/todo-plan.js';
 import { ensureMatura } from '#lib/server/matura.js';
 import { ensureSchool } from '#lib/server/school.js';
 import { ensureTodoEvents } from '#lib/server/todo-events.js';
@@ -19,13 +21,16 @@ export const init: ServerInit = async () => {
 		await ensureSchool(db);
 		// Matura- und MedAT-Termine 2027 (nur beim ersten Mal)
 		await ensureMatura(db);
-		// To-Dos mit Fälligkeit als Termine im Kalender „To-Dos“
+		// Jedes offene To-Do bekommt seinen Tag, dann als Termin in den Kalender „To-Dos“
+		await planeAlle(db);
 		await ensureTodoEvents(db);
 	} catch (e) {
 		console.error('[start] Schul-, Matura- und To-Do-Termine konnten nicht vorbereitet werden:', e);
 	}
 	startSyncScheduler();
 	startGarminScheduler();
+	// MedAT-Übungen der nächsten 14 Tage im Kalender „MedAT“
+	startMedatScheduler(db, requestSync);
 };
 
 export const handle: Handle = async ({ event, resolve }) => {

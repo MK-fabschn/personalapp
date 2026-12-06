@@ -4,9 +4,12 @@ import { db, t } from '#lib/server/db/index.js';
 import { parseTodoForm } from '#lib/server/forms.js';
 import { requestSync } from '#lib/server/icloud/index.js';
 import { mirrorTodo } from '#lib/server/todo-events.js';
+import { planeAlle } from '#lib/server/todo-plan.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
+	// Nach Mitternacht: Liegengebliebenes wieder ab heute verteilen
+	if (await planeAlle(db)) requestSync();
 	const show = url.searchParams.get('show') === 'erledigt' ? 'erledigt' : 'offen';
 	const cat = Number(url.searchParams.get('kat')) || null;
 
@@ -26,9 +29,11 @@ export const load: PageServerLoad = async ({ url }) => {
 	return { todos, categories, show, cat };
 };
 
-/** Termin im Kalender „To-Dos“ nachziehen und gleich ans iPhone schicken */
+/** Termin im Kalender „To-Dos“ nachziehen, alle To-Dos neu einplanen und gleich ans iPhone schicken */
 async function mirror(id: number) {
-	if (await mirrorTodo(db, id)) requestSync();
+	const a = await mirrorTodo(db, id);
+	const b = await planeAlle(db);
+	if (a || b) requestSync();
 }
 
 const str = (v: FormDataEntryValue | null) => (typeof v === 'string' && v.trim() ? v.trim() : null);

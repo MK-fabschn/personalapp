@@ -53,23 +53,19 @@ export function parseEventForm(f: FormData): Result<EventWrite> {
 export type TodoInput = {
 	title: string;
 	notes: string | null;
-	dueDate: string | null;
 	priority: number;
 	categoryId: number | null;
 };
 
+/** Den Tag legt die App selbst fest (src/lib/todo-plan.ts), deshalb kein Datum im Formular */
 export function parseTodoForm(f: FormData): Result<TodoInput> {
 	const title = text(f.get('title'));
 	if (!title) return { ok: false, error: 'Titel fehlt.' };
-	const rawDue = text(f.get('dueDate'));
-	const dueDate = validDate(rawDue);
-	if (rawDue && !dueDate) return { ok: false, error: 'Das Fälligkeitsdatum ist ungültig.' };
 	return {
 		ok: true,
 		value: {
 			title,
 			notes: text(f.get('notes')),
-			dueDate,
 			priority: Math.min(3, Math.max(1, Number(f.get('priority')) || 2)),
 			categoryId: Number(f.get('categoryId')) || null
 		}

@@ -51,18 +51,17 @@ test('Termin: Kalender und wöchentliche Serie', () => {
 	expect(parseEventForm(form({ ...basis, repeat: 'weekly', until: '2026-11-15' }))).toEqual({ ok: false, error: 'Die Serie muss nach dem ersten Termin enden.' });
 });
 
-test('To-Do: alle Felder, leere Angaben werden null', () => {
+test('To-Do: alle Felder, leere Angaben werden null, ein Datum wird ignoriert', () => {
 	expect(parseTodoForm(form({ title: ' Üben ', notes: 'Etüde 3', dueDate: '2026-12-01', priority: '1', categoryId: '4' }))).toEqual({
 		ok: true,
-		value: { title: 'Üben', notes: 'Etüde 3', dueDate: '2026-12-01', priority: 1, categoryId: 4 }
+		value: { title: 'Üben', notes: 'Etüde 3', priority: 1, categoryId: 4 }
 	});
-	expect(parseTodoForm(form({ title: 'Üben', notes: '', dueDate: '', priority: '9', categoryId: '' }))).toEqual({
+	expect(parseTodoForm(form({ title: 'Üben', notes: '', priority: '9', categoryId: '' }))).toEqual({
 		ok: true,
-		value: { title: 'Üben', notes: null, dueDate: null, priority: 3, categoryId: null }
+		value: { title: 'Üben', notes: null, priority: 3, categoryId: null }
 	});
 });
 
-test('To-Do: Fehler bei fehlendem Titel und kaputtem Datum', () => {
+test('To-Do: Fehler bei fehlendem Titel', () => {
 	expect(parseTodoForm(form({ title: ' ' }))).toEqual({ ok: false, error: 'Titel fehlt.' });
-	expect(parseTodoForm(form({ title: 'x', dueDate: '1.12.' }))).toEqual({ ok: false, error: 'Das Fälligkeitsdatum ist ungültig.' });
 });

@@ -52,6 +52,10 @@ _Avoid_: Workout, Aktivität, Session
 Farbige Zuordnung eines To-Dos zu einem Lebensbereich (Sport, Schule, Musik, Studium, Privat, Feuerwehr).
 _Avoid_: Tag, Label, Liste
 
+**Geplanter Tag**:
+Der Tag, an dem ein To-Do erledigt werden soll. Die App legt ihn selbst fest (höchstens 3 To-Dos pro Tag, wichtige und ältere zuerst) und verteilt Liegengebliebenes jeden Tag neu. Gespeichert in `todos.due_date`.
+_Avoid_: Fälligkeit, Deadline
+
 ## Finanzen
 
 **Umbuchung**:
@@ -83,3 +87,7 @@ _Avoid_: Aufgabe, Training (das ist der Reiter für Sport)
 **Übungsplan**:
 Die Übersicht im MedAT-Reiter, welche Übungen heute fällig sind und wie viele diese Woche schon erledigt sind.
 _Avoid_: Lernplan, Stundenplan
+
+**Übungstermin**:
+Ein Termin im Kalender „MedAT“ für eine Übung an einem Tag, so lang wie der Untertest im MedAT. Wird aus dem Übungsplan erzeugt und nur dort geändert.
+_Avoid_: Lerneinheit, Session

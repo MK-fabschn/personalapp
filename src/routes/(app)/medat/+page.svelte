@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import Icon from '#lib/components/Icon.svelte';
 	import { fmtDateLong } from '#lib/format.js';
+	import { WOCHENTAG_KURZ } from '#lib/medat/uebungen.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -13,9 +14,11 @@
 	const offen = $derived(data.plan.filter((u) => u.heuteFaellig && !u.heuteErledigt).length);
 
 	function hinweis(u: (typeof data.plan)[number]) {
-		if (u.regel.art === 'abwechselnd') return u.heuteFaellig ? 'heute dran' : 'morgen dran';
-		if (u.fehlend === 0) return `${u.wocheGemacht}/${u.wocheSoll} diese Woche ✓`;
-		return `noch ${u.fehlend}× bis Sonntag`;
+		const dauer = `${u.minuten} min`;
+		if (u.regel.art === 'abwechselnd') return `${dauer} · ${u.heuteFaellig ? 'heute dran' : 'morgen dran'}`;
+		const tage = u.regel.wochentage.map((w) => WOCHENTAG_KURZ[w]).join(' + ');
+		if (u.fehlend === 0) return `${dauer} · ${tage} · ${u.wocheGemacht}/${u.wocheSoll} diese Woche ✓`;
+		return `${dauer} · ${tage} · noch ${u.fehlend}× bis Sonntag`;
 	}
 </script>
 
@@ -99,7 +102,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="text-muted mt-2 text-xs">○ = geplant (Wortflüssigkeit und Figuren abwechselnd) · Tage tippen zum Nachtragen</p>
+		<p class="text-muted mt-2 text-xs">○ = geplant (Wortflüssigkeit und Figuren abwechselnd) · Tage tippen zum Nachtragen · Termine mit Uhrzeit im Kalender „MedAT“</p>
 	</section>
 
 	{#each data.decks as deck (deck.id)}

@@ -51,7 +51,6 @@
 			<input class="input" name="title" placeholder="Was ist zu tun?" required />
 			<textarea class="input" name="notes" rows="2" placeholder="Notiz (optional)"></textarea>
 			<div class="grid grid-cols-2 gap-2">
-				<label class="space-y-1 text-sm"><span class="text-muted">Fällig</span><input class="input" type="date" name="dueDate" /></label>
 				<label class="space-y-1 text-sm">
 					<span class="text-muted">Priorität</span>
 					<select class="input" name="priority">
@@ -60,11 +59,15 @@
 						<option value="3">Niedrig</option>
 					</select>
 				</label>
+				<label class="space-y-1 text-sm">
+					<span class="text-muted">Kategorie</span>
+					<select class="input" name="categoryId">
+						<option value="">Keine</option>
+						{#each data.categories as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
+					</select>
+				</label>
 			</div>
-			<select class="input" name="categoryId">
-				<option value="">Keine Kategorie</option>
-				{#each data.categories as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
-			</select>
+			<p class="text-muted text-xs">Den Tag plant die App: höchstens 3 To-Dos pro Tag, wichtige zuerst.</p>
 			{#if form?.error}<p class="text-neg text-sm">{form.error}</p>{/if}
 			<button class="btn-primary w-full"><Icon name="plus" size={18} />Hinzufügen</button>
 		</form>

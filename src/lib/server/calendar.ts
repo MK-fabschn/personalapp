@@ -194,6 +194,9 @@ async function editableEvent(db: Db, id: number, opts: { managed?: boolean } = {
 		.where(and(eq(t.events.id, id), ne(t.events.syncState, 'deleted')));
 	if (!row) throw new CalendarError('Diesen Termin gibt es nicht mehr.');
 	if (row.readOnly) throw new CalendarError(`„${row.name}“ ist ein freigegebener Kalender und nur lesbar.`);
+	if (row.e.managedKey?.startsWith('medat:') && !opts.managed) {
+		throw new CalendarError('MedAT-Übungstermine kommen aus dem Übungsplan im Reiter MedAT.');
+	}
 	if (isSchoolManaged(row.e.managedKey) && !opts.managed) {
 		throw new CalendarError('Schul-Block und Schulweg werden in den Kalender-Einstellungen geändert. Für einen einzelnen Tag dort einen schulfreien Tag eintragen.');
 	}
